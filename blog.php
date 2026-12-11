@@ -1,7 +1,7 @@
 <?php
 include '_inc/_header.php';
 // Captura e sanitiza o parâmetro 'blog' vindo da URL
-$slug = filter_input(INPUT_GET, 'blog', FILTER_DEFAULT);
+$slug = filter_input(INPUT_GET, 'blog');
 
 if (!$slug) {
     header("Location: index.php");
@@ -22,6 +22,11 @@ try {
     header("Location: index.php");
     exit;
 }
+// Captura a URL atual para redirecionamento após o login
+$url = $_SERVER['REQUEST_URI'];
+session_start();
+$_SESSION['url_blog_redirect'] = $url;
+
 ?>
 
 <main class="container my-4">
@@ -47,6 +52,32 @@ try {
                 <section class="lh-lg">
                     <div class="text-secondary">
                         <?= nl2br(htmlspecialchars($blog['description'])) ?>
+                    </div>
+                </section>
+
+                <!-- Comentários -->
+                <section class="mt-5">
+                    <h2 class="h4 mb-3">Comentários</h2>
+                    <div id="comments-section">
+                        <?php
+                        // Comentário só é possível se existir o usuario usersite logado - session usersite
+                        if (isset($_SESSION['usersite'])) {
+                        ?>
+                            <form id="comment-form" class="mb-4">
+                                <div class="mb-3">
+                                    <label for="comment" class="form-label">Deixe seu comentário:</label>
+                                    <textarea class="form-control" id="comment" rows="3" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Enviar</button>
+                            </form>
+                        <?php
+                        } else {
+                            echo '<p class="text-muted">Você precisa estar logado para comentar. <a href="login.php">Faça login</a> ou <a href="novo-usuario.php">registre-se</a>.</p>';
+                        }
+                        ?>
+
+
+                        <p class="text-muted">Nenhum comentário ainda. Seja o primeiro a comentar!</p>
                     </div>
                 </section>
 

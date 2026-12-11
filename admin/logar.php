@@ -6,7 +6,7 @@ if (empty($_POST)) {
     die();
 }
 include_once '../setup/connect.php';
-$post = filter_input_array(INPUT_POST, FILTER_DEFAULT);
+$post = filter_input_array(INPUT_POST);
 // echo '<pre>';
 // var_dump($post);
 // echo '</pre>';
